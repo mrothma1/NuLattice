@@ -1,5 +1,7 @@
-import sys, pathlib
+import sys
+import pathlib
 sys.path.append(str(pathlib.Path(__file__).parent / ".."))
+
 import NuLattice.operators.one_body_operators as obops
 import NuLattice.operators.two_body_operators as twbops
 import NuLattice.operators.three_body_operators as thbops
@@ -8,6 +10,9 @@ import NuLattice.constants_NLEFT as nleftConsts
 if __name__ == '__main__':
     thisL = 4
     a = 1.0 / 150.0
+    # hbar*c only enters conversions to fm, e.g., densities; the energies do not depend on it.
+    hbarc = nleftConsts.hbarc  # CODATA: a = (150 MeV)^-1 = 1.3155 fm, quoted as 1.32 fm
+    print(f"lattice spacing a = {a * hbarc:.4f} fm")
     lattice = lat.get_lattice(thisL)
     myTkin=obops.tKin(thisL, 3, a,mass=nleftConsts.mass)
     verbose = True

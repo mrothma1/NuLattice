@@ -5,9 +5,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, os.path.abspath("../../NuLattice"))
 
 project = 'NuLattice'
-copyright = '2026, M. Rothman, B. Johnson-Toth, G. Hagen, M. Heinz, T. Papenbrock'
-author = 'M. Rothman, B. Johnson-Toth, G. Hagen, M. Heinz, T. Papenbrock'
-release = '1.2'
+copyright = '2026, The NuLattice authors'
+author = 'The NuLattice authors'
+release = '2.0'
 
 extensions = [
    'sphinx.ext.duration',
@@ -31,5 +31,17 @@ autodoc_default_options = {
     "members": True,
     "undoc-members": False,
     "private-members": True,
-    "member-order": 'bysource'
+    "member-order": 'bysource',
+    "show-inheritance": True
+}
+autoclass_content = "both"
+
+# let long function names in the PDF tables break after an underscore, otherwise they are cut off
+latex_elements = {
+    "preamble": r"""
+\AddToHook{env/varwidth/begin}{%
+  \let\origsphinxcode\sphinxcode
+  \renewcommand{\sphinxcode}[1]{\origsphinxcode{\def\_{\textunderscore\penalty9000 }#1}}%
+}
+""",
 }
